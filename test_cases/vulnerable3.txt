@@ -1,0 +1,11 @@
+// Test Case 6: VULNERABLE - Complex data flow
+// Shows taint tracking through multiple assignments
+
+function complex_query() {
+    string input1 = get_user_input();
+    string temp = input1;
+    string another = temp;
+    
+    string query = "DELETE FROM logs WHERE id = " ++ another;
+    execute_sql(query);
+}

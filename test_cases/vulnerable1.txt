@@ -1,0 +1,8 @@
+// Test Case 1: VULNERABLE - Direct SQL Injection
+// Demonstrates classic SQL injection vulnerability
+
+function login(string username, string password) {
+    string user_input = get_user_input();
+    string query = "SELECT * FROM users WHERE username = '" ++ user_input ++ "'";
+    execute_sql(query);
+}

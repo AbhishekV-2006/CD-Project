@@ -1,0 +1,16 @@
+// Test Case 7: VULNERABLE - Conditional SQL injection
+// Taint flows through conditional branches
+
+function conditional_search(int user_type) {
+    string query;
+    
+    if (user_type == 1) {
+        string admin_input = get_request();
+        query = "SELECT * FROM admin WHERE id = " ++ admin_input;
+    } else {
+        string user_input = get_input();
+        query = "SELECT * FROM users WHERE id = " ++ user_input;
+    }
+    
+    execute_sql(query);
+}

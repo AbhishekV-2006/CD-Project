@@ -1,0 +1,10 @@
+// Test Case 3: SAFE - Sanitized input
+// Demonstrates proper sanitization before SQL execution
+
+function safe_login() {
+    string user_input = get_user_input();
+    string clean_input = sanitize(user_input);
+    
+    string query = "SELECT * FROM users WHERE username = '" ++ clean_input ++ "'";
+    execute_sql(query);
+}

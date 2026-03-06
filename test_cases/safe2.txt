@@ -1,0 +1,10 @@
+// Test Case 4: SAFE - Parameterized query
+// Best practice: using parameterized queries
+
+function secure_search() {
+    string user_search = get_input();
+    string sanitized = parameterize(user_search);
+    
+    string query = "SELECT * FROM items WHERE name = ?";
+    query(query, sanitized);
+}

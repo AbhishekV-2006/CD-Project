@@ -1,0 +1,10 @@
+// Test Case 8: SAFE - Proper use of escape_sql
+// Alternative sanitization method
+
+function update_record() {
+    string user_value = read_param();
+    string escaped_value = escape_sql(user_value);
+    
+    string update_query = "UPDATE records SET value = '" ++ escaped_value ++ "'";
+    query(update_query);
+}

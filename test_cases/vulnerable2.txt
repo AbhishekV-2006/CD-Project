@@ -1,0 +1,12 @@
+// Test Case 2: VULNERABLE - SQL Injection with multiple inputs
+// Shows taint propagation through multiple variables
+
+function search_products() {
+    string category = get_request();
+    string price = read_param();
+    
+    string sql = "SELECT * FROM products WHERE category = '" ++ category ++ "'";
+    sql = sql ++ " AND price < " ++ price;
+    
+    execute_sql(sql);
+}
